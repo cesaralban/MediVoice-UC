@@ -1,0 +1,237 @@
+
+/* colores del tema claro */
+
+:root {
+    --mv-surface: #ffffff;
+    --mv-surface-alt: #f1f5f9;
+    --mv-accent: #087f78;
+}
+
+/* colores del tema oscuro */
+
+html[data-tema="oscuro"] {
+    color-scheme: dark;
+
+    --bg: #0f172a;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #0f766e;
+
+    --mv-surface: #1e293b;
+    --mv-surface-alt: #263449;
+    --mv-accent: #5eead4;
+}
+
+/* fondo general */
+
+html[data-tema="oscuro"] body,
+html[data-tema="oscuro"] main,
+html[data-tema="oscuro"] .main,
+html[data-tema="oscuro"] .main-content,
+html[data-tema="oscuro"] .phone-page {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* paneles y tarjetas */
+
+html[data-tema="oscuro"] .panel,
+html[data-tema="oscuro"] .metric,
+html[data-tema="oscuro"] .phone-card {
+    background: var(--mv-surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+html[data-tema="oscuro"] .metric strong,
+html[data-tema="oscuro"] .metric h2,
+html[data-tema="oscuro"] .stats-value {
+    color: var(--mv-accent);
+}
+
+html[data-tema="oscuro"] h1,
+html[data-tema="oscuro"] h2,
+html[data-tema="oscuro"] h3 {
+    color: var(--text);
+}
+
+/* tablas */
+
+html[data-tema="oscuro"] table {
+    color: var(--text);
+    background: var(--mv-surface);
+}
+
+html[data-tema="oscuro"] th,
+html[data-tema="oscuro"] thead {
+    background: #263449;
+    color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] td {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+html[data-tema="oscuro"] tbody tr {
+    background: var(--mv-surface);
+    border-color: var(--border);
+}
+
+html[data-tema="oscuro"] tbody tr:hover {
+    background: #263449;
+}
+
+/* formularios */
+
+html[data-tema="oscuro"] .medical-form {
+    background: #172337;
+    border-color: var(--border);
+}
+
+html[data-tema="oscuro"] input,
+html[data-tema="oscuro"] select,
+html[data-tema="oscuro"] textarea {
+    background: #0f172a;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+html[data-tema="oscuro"] input::placeholder {
+    color: #94a3b8;
+}
+
+html[data-tema="oscuro"] input:focus,
+html[data-tema="oscuro"] select:focus {
+    border-color: #14b8a6;
+}
+
+/* botones secundarios */
+
+html[data-tema="oscuro"] .secondary-button,
+html[data-tema="oscuro"] .action {
+    background: #334155;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+/* indicadores de estado */
+
+html[data-tema="oscuro"] .success {
+    background: #064e3b;
+    color: #a7f3d0;
+}
+
+html[data-tema="oscuro"] .warning {
+    background: #713f12;
+    color: #fef08a;
+}
+
+html[data-tema="oscuro"] .danger {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+html[data-tema="oscuro"] .form-error {
+    color: #fca5a5;
+}
+
+/* informacion de agenda */
+
+html[data-tema="oscuro"] .agenda-info {
+    background: #134e4a;
+    color: #99f6e4;
+}
+
+/* menu lateral */
+
+html[data-tema="oscuro"] .sidebar {
+    background: #091422;
+}
+
+/* telefono webrtc */
+
+html[data-tema="oscuro"] .dialpad button {
+    background: #263449;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+html[data-tema="oscuro"] .dialpad button:hover {
+    background: #334155;
+}
+
+html[data-tema="oscuro"] .phone-display {
+    background: #0b1220;
+}
+
+html[data-tema="oscuro"] .phone-display input {
+    background: transparent;
+    color: white;
+}
+
+html[data-tema="oscuro"] .phone-actions button:not(.call-button):not(.hangup-button) {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .back-link {
+    color: #5eead4;
+}
+
+/* boton para cambiar de tema */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--mv-surface);
+    color: var(--text, #183747);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--mv-surface-alt);
+}
+
+.phone-card > .theme-toggle {
+    margin-bottom: 15px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+body,
+.panel,
+.metric,
+.medical-form,
+.stats-card,
+.phone-card {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .panel,
+    .metric,
+    .medical-form,
+    .stats-card,
+    .phone-card,
+    .chart-bar,
+    .horizontal-chart-fill {
+        transition: none;
+    }
+}

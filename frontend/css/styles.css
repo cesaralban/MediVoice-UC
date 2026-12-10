@@ -1,0 +1,551 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #087f78;
+    --dark: #102c3b;
+    --background: #f1f5f9;
+    --text: #183747;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: var(--dark);
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.logo {
+    background: var(--primary);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 23px;
+}
+
+.brand small {
+    font-size: 10px;
+    color: #a9c1cc;
+}
+
+.menu-label {
+    color: #86a7b7;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav {
+    border: none;
+    padding: 14px;
+    text-align: left;
+    color: #cbd5e1;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav:hover,
+.nav.active {
+    background: var(--primary);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #9bb6c3;
+    font-size: 12px;
+}
+
+.sidebar-footer small {
+    display: block;
+    margin-top: 7px;
+}
+
+main {
+    margin-left: 245px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status,
+.badge {
+    display: inline-block;
+    background: #e2e8f0;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 360px;
+    font-size: 14px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.primary,
+.action {
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 7px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+.action {
+    padding: 8px 10px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+.action.cancelar {
+    background: #dc2626;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.metric,
+.panel {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000005;
+}
+
+.metric p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.metric strong {
+    font-size: 33px;
+    color: var(--primary);
+}
+
+.panel {
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+audio {
+    width: 260px;
+    max-width: 100%;
+}
+
+#mensaje:not(:empty) {
+    background: white;
+    border-left: 4px solid var(--primary);
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 5px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* conexiones en tiempo real */
+
+.connection-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.activity-panel {
+    margin-top: 25px;
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.activity-header h2 {
+    margin: 0;
+}
+
+#eventos-lista {
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.evento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.evento-punto {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    background: #087f78;
+    border-radius: 50%;
+}
+
+.evento-texto {
+    flex: 1;
+    color: var(--text);
+}
+
+.evento-hora {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.evento-finalizado .evento-punto {
+    background: #dc2626;
+}
+
+.evento-espera .evento-punto {
+    background: #eab308;
+}
+
+.evento-conectado .evento-punto {
+    background: #16a34a;
+}
+
+.evento-grabacion .evento-punto {
+    background: #2563eb;
+}
+
+.user-panel {
+    margin-top: 25px;
+    padding: 15px;
+    background: #ffffff0a;
+    border-radius: 10px;
+}
+
+.user-panel strong {
+    display: block;
+    font-size: 13px;
+    color: white;
+}
+
+.user-panel small {
+    display: block;
+    color: #8fb9c5;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.logout {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ffffff30;
+    border-radius: 6px;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+    margin-top: 14px;
+}
+
+.logout:hover {
+    background: #dc2626;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* gestion de pacientes */
+
+.module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.module-header p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.medical-form {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 22px;
+}
+
+.medical-form h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    max-width: none;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: var(--primary);
+    outline: 2px solid #087f781a;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.secondary-button {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.form-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .medical-form {
+        padding: 15px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* agenda y catalogo medico */
+
+.agenda-info {
+    margin-top: 18px;
+    padding: 12px;
+    background: #e0f2f1;
+    color: #087f78;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.panel > .primary {
+    margin-bottom: 18px;
+}
+
+.panel > .medical-form {
+    margin-bottom: 24px;
+}
+
+.form-field select {
+    cursor: pointer;
+    min-height: 43px;
+}
+
+.form-field input[type="date"] {
+    min-height: 43px;
+}

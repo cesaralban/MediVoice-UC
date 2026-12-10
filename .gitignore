@@ -1,0 +1,41 @@
+# Dependencias
+node_modules/
+__pycache__/
+entorno/
+venv/
+.venv/
+
+# Credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Virtualizacion
+.vagrant/
+*.vdi
+*.vmdk
+*.ova
+
+# Respaldos
+respaldos/
+*.bak
+*.tar.gz
+*.zip
+
+# Registros y capturas
+logs/
+*.log
+*.pcap
+*.pcapng
+
+# Archivos de audio y modelos
+*.wav
+*.onnx
+*.onnx.json
+
+# Archivos temporales
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>MediVoice WebPhone</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/webphone.css">
+    <link rel="stylesheet" href="/css/tema.css">
+
+<script src="/js/tema.js"></script>
+</head>
+
+<body class="phone-page">
+
+    <div class="phone-container">
+
+        <a href="/" class="back-link">
+            Volver al panel principal
+        </a>
+
+        <div class="phone-card">
+
+            <div class="phone-brand">
+                <div class="logo">M+</div>
+                <div>
+                    <h2>MediVoice WebPhone</h2>
+                    <small>Telefonia WebRTC</small>
+                </div>
+            </div>
+            <button type="button"
+        id="tema-toggle"
+        class="theme-toggle">
+
+    Modo oscuro
+
+</button>
+            <div id="sip-status" class="status">
+                Desconectado
+            </div>
+
+            <div class="registration">
+
+                <label>Extension SIP</label>
+
+                <input id="extension"
+                       value="8004"
+                       readonly>
+
+                <label>Contrasena SIP</label>
+
+                <input id="password"
+                       type="password"
+                       autocomplete="off"
+                       placeholder="Ingrese su contrasena">
+
+                <button id="registrar" class="primary">
+                    Conectar extension
+                </button>
+
+                <button id="desregistrar"
+                        class="primary"
+                        disabled>
+                    Desconectar
+                </button>
+
+            </div>
+
+            <div class="phone-display">
+
+                <input id="numero"
+                       placeholder="Extension"
+                       inputmode="numeric"
+                       maxlength="20">
+
+                <p id="call-status">
+                    Sin llamadas activas
+                </p>
+
+            </div>
+
+            <div id="teclado" class="dialpad"></div>
+
+            <div class="phone-actions">
+
+                <button id="llamar"
+                        class="call-button"
+                        disabled>
+                    Llamar
+                </button>
+
+                <button id="contestar"
+                        class="call-button"
+                        disabled>
+                    Contestar
+                </button>
+
+                <button id="colgar"
+                        class="hangup-button"
+                        disabled>
+                    Colgar
+                </button>
+
+                <button id="silenciar" disabled>
+                    Silenciar
+                </button>
+
+                <button id="borrar">
+                    Borrar
+                </button>
+
+                <button id="audio-play">
+                    Activar audio
+                </button>
+
+            </div>
+
+            <audio id="remote-audio" autoplay></audio>
+
+            <div class="phone-info">
+                MediVoice UC |
+                Extension de asesor WebRTC
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="/vendor/jssip.min.js"></script>
+    <script src="/js/webphone.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediVoice UC</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/estadisticas.css">
+    <link rel="stylesheet" href="/css/tema.css">
+
+<script src="/js/tema.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">M+</div>
+            <div>
+                <h2>MediVoice</h2>
+                <small>Unified Communications</small>
+            </div>
+        </div>
+
+        <p class="menu-label">ADMINISTRACION</p>
+
+        <nav>
+
+        <a href="/webphone.html"
+   	   target="_blank"
+   	   rel="noopener"
+   	   class="nav"
+   	   style="text-decoration: none;">
+    	    Telefono WebRTC
+	</a>
+
+            <button class="nav active" data-view="inicio">
+                Panel principal
+            </button>
+
+            <button class="nav" data-view="pacientes">
+                Pacientes
+            </button>
+
+            <button class="nav" data-view="citas">
+                Citas medicas
+            </button>
+
+            <button class="nav" data-view="callcenter">
+                Call Center
+            </button>
+
+            <button class="nav" data-view="llamadas">
+                Historial de llamadas
+            </button>
+
+            <button class="nav" data-view="grabaciones">
+                Mensajes de voz
+            </button>
+          
+            <button class="nav" data-view="catalogo">
+    		Medicos y especialidades
+            </button>
+
+            <button class="nav" data-view="operaciones">
+                Operaciones
+            </button>
+        </nav>
+         
+        <div class="user-panel">
+
+    <strong id="usuario-nombre"></strong>
+
+    <small id="usuario-rol"></small>
+
+    <button id="cerrar-sesion" class="logout">
+        Cerrar sesion
+    </button>
+
+</div>
+        <div class="sidebar-footer">
+            MediVoice UC v1.0
+            <small>Proyecto de Telematica</small>
+        </div>
+
+    </aside>
+
+    <main>
+
+        <header>
+            <div>
+                <h1 id="titulo">Panel principal</h1>
+                <p>Central de comunicaciones medicas</p>
+            </div>
+
+            <div class="connection-group">
+            <button type="button"
+        id="tema-toggle"
+        class="theme-toggle">
+
+    Modo oscuro
+
+</button>
+    	    	<div id="conexion" class="status">
+        	    Verificando...
+    	    	</div>
+
+            	<div id="realtime-status" class="status">
+      		    Conectando Socket.IO...
+    	    	</div>
+
+	    </div>
+        </header>
+
+        <div class="toolbar">
+
+            <input type="search"
+                   id="buscador"
+                   placeholder="Buscar registros...">
+
+            <button id="actualizar" class="primary">
+                Actualizar
+            </button>
+
+        </div>
+
+        <div id="mensaje" role="status"></div>
+
+        <section id="contenido">
+            Cargando informacion...
+        </section>
+        <section class="panel activity-panel">
+
+    <div class="activity-header">
+
+        <h2>Actividad en tiempo real</h2>
+
+        <button id="limpiar-eventos" class="primary">
+            Limpiar
+        </button>
+
+    </div>
+
+    <div id="eventos-lista">
+        Esperando eventos telefonicos...
+    </div>
+
+</section>
+        <footer>
+            Universidad del Cauca |
+            Tecnologia en Telematica |
+            MediVoice UC
+        </footer>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="/js/pacientes.js"></script>    
+<script src="/js/agenda.js"></script>
+<script src="/js/estadisticas.js"></script>
+<script src="/js/encuestas.js"></script>
+<script src="/js/app.js"></script>
+    <script src="/js/realtime.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

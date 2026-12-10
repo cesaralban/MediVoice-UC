@@ -1,0 +1,139 @@
+
+.phone-page {
+    background: #eef3f6;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.phone-container {
+    max-width: 430px;
+    margin: auto;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #087f78;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.phone-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 30px #102c3b12;
+}
+
+.phone-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.phone-brand .logo {
+    color: white;
+}
+
+.phone-brand h2 {
+    font-size: 20px;
+}
+
+.phone-brand small {
+    color: #64748b;
+}
+
+.registration {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.registration label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.registration input {
+    max-width: none;
+}
+
+.phone-display {
+    background: #102c3b;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.phone-display input {
+    width: 100%;
+    max-width: none;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: center;
+    font-size: 30px;
+    outline: none;
+}
+
+.phone-display p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+.dialpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.dialpad button {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 25px;
+    padding: 15px;
+    color: #183747;
+    cursor: pointer;
+}
+
+.dialpad button:hover {
+    background: #dcefeb;
+}
+
+.phone-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.phone-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: #183747;
+}
+
+.phone-actions .call-button {
+    background: #16865b;
+    color: white;
+}
+
+.phone-actions .hangup-button {
+    background: #dc2626;
+    color: white;
+}
+
+.phone-info {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 22px;
+}

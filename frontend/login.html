@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>MediVoice UC | Iniciar sesion</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">M+</div>
+
+        <h1>MediVoice UC</h1>
+
+        <p class="subtitle">
+            Sistema de comunicaciones medicas
+        </p>
+
+        <form id="login-form">
+
+            <label for="usuario">Usuario</label>
+
+            <input id="usuario"
+                   autocomplete="username"
+                   placeholder="Ingrese su usuario"
+                   required>
+
+            <label for="password">Contrasena</label>
+
+            <input id="password"
+                   type="password"
+                   autocomplete="current-password"
+                   placeholder="Ingrese su contrasena"
+                   required>
+
+            <button class="primary" id="entrar">
+                Iniciar sesion
+            </button>
+
+            <p id="login-error" role="alert"></p>
+
+        </form>
+
+        <div class="login-footer">
+
+            Universidad del Cauca
+
+            <br>
+
+            Tecnologia en Telematica
+
+        </div>
+
+    </div>
+
+    <script src="/js/login.js"></script>
+
+</body>
+</html>

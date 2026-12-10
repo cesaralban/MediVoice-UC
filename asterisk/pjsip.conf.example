@@ -1,0 +1,161 @@
+
+; ========================================
+; MEDIVOICE UC - CONFIGURACION PJSIP
+; ========================================
+
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+local_net=192.168.101.0/24
+local_net=10.0.2.0/24
+
+; plantilla general de usuarios
+
+[medivoice-endpoint](!)
+type=endpoint
+transport=transport-udp
+context=medivoice-internal
+disallow=all
+allow=ulaw,alaw
+direct_media=no
+force_rport=yes
+rewrite_contact=yes
+rtp_symmetric=yes
+dtmf_mode=rfc4733
+language=es
+
+[medivoice-auth](!)
+type=auth
+auth_type=userpass
+
+[medivoice-aor](!)
+type=aor
+max_contacts=1
+remove_existing=yes
+qualify_frequency=30
+
+; ========================================
+; paciente 1
+; ========================================
+
+[7001](medivoice-endpoint)
+auth=auth7001
+aors=7001
+callerid=Paciente 1 <7001>
+
+[auth7001](medivoice-auth)
+username=7001
+password=CAMBIAR_CLAVE
+
+[7001](medivoice-aor)
+
+; ========================================
+; paciente 2
+; ========================================
+
+[7002](medivoice-endpoint)
+auth=auth7002
+aors=7002
+callerid=Paciente 2 <7002>
+
+[auth7002](medivoice-auth)
+username=7002
+password=CAMBIAR_CLAVE
+
+[7002](medivoice-aor)
+
+; ========================================
+; recepcion
+; ========================================
+
+[8001](medivoice-endpoint)
+auth=auth8001
+aors=8001
+callerid=Recepcion <8001>
+
+[auth8001](medivoice-auth)
+username=8001
+password=CAMBIAR_CLAVE
+
+[8001](medivoice-aor)
+
+; ========================================
+; admisiones
+; ========================================
+
+[8002](medivoice-endpoint)
+auth=auth8002
+aors=8002
+callerid=Admisiones <8002>
+
+[auth8002](medivoice-auth)
+username=8002
+password=CAMBIAR_CLAVE
+
+[8002](medivoice-aor)
+
+; ========================================
+; informacion general
+; ========================================
+
+[8003](medivoice-endpoint)
+auth=auth8003
+aors=8003
+callerid=Informacion <8003>
+
+[auth8003](medivoice-auth)
+username=8003
+password=CAMBIAR_CLAVE
+
+[8003](medivoice-aor)
+
+
+
+
+
+; =====================================
+; MEDIVOICE WEBRTC
+; =====================================
+
+[transport-ws]
+type=transport
+protocol=ws
+bind=0.0.0.0
+
+; extension web 8004
+
+[8004]
+type=endpoint
+transport=transport-ws
+context=medivoice-internal
+disallow=all
+allow=ulaw,alaw
+auth=auth8004
+aors=8004
+callerid=Asesor Web <8004>
+
+webrtc=yes
+dtls_auto_generate_cert=yes
+ice_support=yes
+rtcp_mux=yes
+
+direct_media=no
+force_rport=yes
+rewrite_contact=yes
+rtp_symmetric=yes
+
+dtmf_mode=rfc4733
+language=es
+
+[auth8004]
+type=auth
+auth_type=userpass
+username=8004
+password=CAMBIAR_CLAVE
+
+[8004]
+type=aor
+max_contacts=1
+remove_existing=yes
+qualify_frequency=30

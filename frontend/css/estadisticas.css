@@ -1,0 +1,227 @@
+
+/* tarjetas de estadisticas */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stats-card {
+    background: var(--mv-surface-alt, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stats-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted, #64748b);
+    margin-bottom: 12px;
+}
+
+.stats-value {
+    font-size: 25px;
+    color: var(--mv-accent, #087f78);
+}
+
+.stats-note {
+    color: var(--muted, #64748b);
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+/* grafica circular */
+
+.donut-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+    padding: 25px 10px;
+}
+
+.donut-chart {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: var(--border, #e2e8f0);
+    display: grid;
+    place-items: center;
+}
+
+.donut-center {
+    width: 145px;
+    height: 145px;
+    background: var(--mv-surface, #ffffff);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center strong {
+    font-size: 38px;
+}
+
+.donut-center span {
+    font-size: 13px;
+    color: var(--muted, #64748b);
+}
+
+.chart-legend {
+    flex: 1;
+    min-width: 210px;
+    max-width: 380px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    font-size: 13px;
+}
+
+.legend-row strong {
+    margin-left: auto;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    border-radius: 3px;
+}
+
+/* grafica semanal */
+
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 45px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.chart-bars {
+    height: 180px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.chart-bar {
+    width: 35%;
+    max-width: 40px;
+    position: relative;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+}
+
+.bar-total {
+    background: #0891b2;
+}
+
+.bar-answered {
+    background: #14b8a6;
+}
+
+.chart-bar span {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text, #334155);
+}
+
+.chart-day {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted, #64748b);
+    text-align: center;
+}
+
+.weekly-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.weekly-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+}
+
+/* grafica horizontal */
+
+.horizontal-chart-row {
+    margin: 22px 0;
+}
+
+.horizontal-chart-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.horizontal-chart-track {
+    height: 15px;
+    background: var(--mv-surface-alt, #e2e8f0);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.horizontal-chart-fill {
+    height: 100%;
+    background: #0d9488;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+@media (max-width: 650px) {
+
+    .weekly-chart {
+        gap: 3px;
+    }
+
+    .chart-bars {
+        height: 120px;
+        gap: 3px;
+    }
+
+    .chart-day {
+        font-size: 9px;
+    }
+
+    .donut-container {
+        gap: 20px;
+    }
+
+    .stats-card {
+        padding: 15px;
+    }
+}
