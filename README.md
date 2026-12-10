@@ -279,14 +279,14 @@ Completar las variables:
 PORT=3000
 ARI_URL=http://127.0.0.1:8088/ari
 ARI_USER=medivoice
-ARI_PASSWORD=
+ARI_PASSWORD=f691578b02a02c0b932df36cc82375065fbf6fc29c0cbeec
 ARI_APP=medivoice
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=medivoice
-DB_PASSWORD=
+DB_PASSWORD=danmab
 DB_NAME=medivoice_db
-SESSION_SECRET=
+SESSION_SECRET=cbce0efb669fcca4eb5b525e0a13765ffa09c85a68a78de7e5081033f7b1d272
 ```
 
 La contraseña de ARI debe coincidir con la configurada
